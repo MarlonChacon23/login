@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield - Security Terminal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="login-section" class="wrapper">
+        <div class="login-card">
+            <div class="security-logo">
+                <div class="circle-scanner"></div>
+                <span>CYBER-AUTH</span>
+            </div>
+            <h2>Acceso Restringido</h2>
+            <div class="input-group">
+                <label>ID de Operador</label>
+                <input type="text" id="user" placeholder="Usuario" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>Token de Acceso</label>
+                <input type="password" id="pass" placeholder="Contraseña">
+            </div>
+            <button type="button" onclick="validar()" class="btn-terminal">AUTENTICAR</button>
+            <p id="mensaje"></p>
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="dashboard-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="operator-profile">
+                <div class="avatar-scanner"></div>
+                <h3>Op_Marlon_Joel</h3>
+                <span class="rank">Security Lead</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active">⦿ Resumen de Red</li>
+                    <li>⦿ Nodos Activos</li>
+                    <li>⦿ Terminal de Logs</li>
+                    <li>⦿ Encriptación</li>
+                </ul>
+            </nav>
+            <button onclick="location.reload()" class="btn-exit">TERMINAR SESIÓN</button>
+        </aside>
+
+        <main class="main-view">
+            <header class="view-header">
+                <div class="title-area">
+                    <h1>SISTEMA DE MONITOREO CRÍTICO</h1>
+                    <p>Servidor Remoto: <span class="ip-address">192.168.1.4</span></p>
+                </div>
+                <div class="global-status">
+                    SISTEMA: <span class="online-tag">PROTEGIDO</span>
+                </div>
+            </header>
+
+            <section class="metrics-row">
+                <div class="metric-box">
+                    <span class="label">Disponibilidad</span>
+                    <span class="value cyan">99.98%</span>
+                </div>
+                <div class="metric-box">
+                    <span class="label">Amenazas Detectadas</span>
+                    <span class="value red">14</span>
+                </div>
+                <div class="metric-box">
+                    <span class="label">Tráfico de Red</span>
+                    <span class="value">4.2 GB/s</span>
+                </div>
+            </section>
+
+            <section class="activity-log">
+                <h3>Registro de Intrusiones Recientes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Vector de Ataque</th>
+                                <th>Protocolo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>22:15:04</td>
+                                <td>Fuerza Bruta</td>
+                                <td>SSH</td>
+                                <td><span class="status-pill fail">Bloqueado</span></td>
+                            </tr>
+                            <tr>
+                                <td>22:10:12</td>
+                                <td>Inyección SQL</td>
+                                <td>HTTP</td>
+                                <td><span class="status-pill warning">Analizando</span></td>
+                            </tr>
+                            <tr>
+                                <td>21:55:30</td>
+                                <td>Escaneo de Puertos</td>
+                                <td>TCP</td>
+                                <td><span class="status-pill success">Mitigado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
